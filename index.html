@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quava GPT - الذكاء الاصطناعي الفائق</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- خلفية متحركة ثلاثية الأبعاد -->
+    <div class="background">
+        <div class="gradient"></div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- الشريط الجانبي -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <h2>Quava <span>GPT</span></h2>
+                </div>
+                <button class="close-sidebar" id="closeSidebar"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div class="sidebar-menu">
+                <button class="menu-item active" id="newChatBtn">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>محادثة جديدة</span>
+                </button>
+                
+                <div class="menu-item" id="imageToolsBtn">
+                    <i class="fas fa-image"></i>
+                    <span>أدوات الصور</span>
+                </div>
+                
+                <div class="submenu" id="imageToolsMenu" style="display: none;">
+                    <button class="submenu-item" onclick="openImageTool('solve')">
+                        <i class="fas fa-graduation-cap"></i> حل واجب بالتصوير
+                    </button>
+                    <button class="submenu-item" onclick="openImageTool('edit')">
+                        <i class="fas fa-edit"></i> تعديل الصور
+                    </button>
+                    <button class="submenu-item" onclick="openImageTool('text')">
+                        <i class="fas fa-font"></i> استخراج نص من صورة
+                    </button>
+                    <button class="submenu-item" onclick="openImageTool('qr')">
+                        <i class="fas fa-qrcode"></i> قراءة QR code
+                    </button>
+                </div>
+                
+                <div class="menu-item" id="toolsBtn">
+                    <i class="fas fa-tools"></i>
+                    <span>أدوات ذكية</span>
+                </div>
+                
+                <div class="submenu" id="toolsMenu" style="display: none;">
+                    <button class="submenu-item" onclick="useTool('translate')">
+                        <i class="fas fa-language"></i> ترجمة فورية
+                    </button>
+                    <button class="submenu-item" onclick="useTool('summarize')">
+                        <i class="fas fa-compress"></i> تلخيص نصوص
+                    </button>
+                    <button class="submenu-item" onclick="useTool('code')">
+                        <i class="fas fa-code"></i> كتابة كود
+                    </button>
+                    <button class="submenu-item" onclick="useTool('write')">
+                        <i class="fas fa-pen"></i> كتابة مقالات
+                    </button>
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Quava User</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- المحتوى الرئيسي -->
+        <div class="main-content">
+            <!-- الهيدر -->
+            <header>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <div class="header-logo">
+                    <i class="fas fa-brain"></i>
+                    <h1>Quava <span>GPT</span></h1>
+                </div>
+                
+                <div class="header-actions">
+                    <button class="action-btn" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="action-btn" id="settingsBtn">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- منطقة المحادثة الرئيسية -->
+            <div class="chat-main">
+                <div class="chat-container" id="chatContainer">
+                    <!-- رسالة الترحيب -->
+                    <div class="message welcome">
+                        <div class="avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            <div class="message-header">
+                                <span class="name">Quava GPT</span>
+                                <span class="time">الآن</span>
+                            </div>
+                            <div class="message-text">
+                                <p>🌟 مرحباً! أنا Quava GPT، نسخة محسنة من DeepSeek</p>
+                                <p>📸 أستطيع:</p>
+                                <ul>
+                                    <li>حل الواجبات بالتصوير</li>
+                                    <li>تعديل الصور</li>
+                                    <li>استخراج النص من الصور</li>
+                                    <li>قراءة QR code</li>
+                                    <li>الإجابة على أي سؤال بسرعة</li>
+                                </ul>
+                                <p>🚀 كيف أقدر أساعدك اليوم؟</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- منطقة الإدخال -->
+            <div class="input-footer">
+                <div class="input-tools">
+                    <button class="tool-btn" onclick="openCamera()" title="تصوير سؤال">
+                        <i class="fas fa-camera"></i>
+                    </button>
+                    <button class="tool-btn" onclick="uploadImage()" title="رفع صورة">
+                        <i class="fas fa-image"></i>
+                    </button>
+                    <button class="tool-btn" onclick="useMic()" title="بحث صوتي">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                </div>
+                
+                <div class="input-wrapper">
+                    <textarea 
+                        id="userInput" 
+                        placeholder="اكتب سؤالك هنا... أو استخدم الكاميرا للتصوير"
+                        rows="1"
+                    ></textarea>
+                    <button class="send-btn" id="sendBtn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                
+                <div class="typing-indicator" id="typingIndicator">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span class="text">Quava بيفكر...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال الكاميرا -->
+    <div class="modal" id="cameraModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-camera"></i> تصوير السؤال</h3>
+                <button class="close-modal" onclick="closeModal('cameraModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <video id="camera" autoplay playsinline></video>
+                <canvas id="canvas" style="display: none;"></canvas>
+                <div class="camera-controls">
+                    <button class="capture-btn" onclick="captureImage()">
+                        <i class="fas fa-circle"></i> تصوير
+                    </button>
+                    <button class="upload-btn" onclick="uploadFromCamera()">
+                        <i class="fas fa-upload"></i> رفع صورة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال تعديل الصور -->
+    <div class="modal" id="editModal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> تعديل الصورة</h3>
+                <button class="close-modal" onclick="closeModal('editModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="editor-container">
+                    <div class="editor-tools">
+                        <button class="edit-tool" onclick="applyEffect('grayscale')">
+                            <i class="fas fa-adjust"></i> أبيض وأسود
+                        </button>
+                        <button class="edit-tool" onclick="applyEffect('brightness')">
+                            <i class="fas fa-sun"></i> سطوع
+                        </button>
+                        <button class="edit-tool" onclick="applyEffect('contrast')">
+                            <i class="fas fa-circle"></i> تباين
+                        </button>
+                        <button class="edit-tool" onclick="applyEffect('blur')">
+                            <i class="fas fa-blur"></i> ضبابية
+                        </button>
+                        <button class="edit-tool" onclick="applyEffect('sharpen')">
+                            <i class="fas fa-eye"></i> وضوح
+                        </button>
+                        <button class="edit-tool" onclick="applyEffect('rotate')">
+                            <i class="fas fa-undo-alt"></i> تدوير
+                        </button>
+                        <button class="edit-tool" onclick="applyEffect('flip')">
+                            <i class="fas fa-arrows-alt-h"></i> قلب
+                        </button>
+                        <button class="edit-tool" onclick="applyEffect('reset')">
+                            <i class="fas fa-redo-alt"></i> إعادة ضبط
+                        </button>
+                    </div>
+                    <div class="editor-preview">
+                        <img id="editImage" src="" alt="صورة للتعديل">
+                    </div>
+                </div>
+                <div class="editor-actions">
+                    <button class="save-btn" onclick="saveEditedImage()">
+                        <i class="fas fa-save"></i> حفظ
+                    </button>
+                    <button class="cancel-btn" onclick="closeModal('editModal')">
+                        <i class="fas fa-times"></i> إلغاء
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال حل الواجب -->
+    <div class="modal" id="homeworkModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-graduation-cap"></i> حل الواجب</h3>
+                <button class="close-modal" onclick="closeModal('homeworkModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="homework-preview">
+                    <img id="homeworkImage" src="" alt="صورة الواجب">
+                </div>
+                <div class="homework-result" id="homeworkResult">
+                    <p>جاري تحليل الصورة وحل الواجب...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4.0.2/dist/tesseract.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
